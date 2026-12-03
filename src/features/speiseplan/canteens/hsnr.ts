@@ -3,23 +3,31 @@ import type { Canteen } from './index';
 const canteens = new Map<string, Canteen>();
 
 /**
- * Helper to generate Ventopay / mocca.digitalsignage URL from canteen ID
- * @param id - Ventopay location ID
+ * Helper to generate Ventopay / mocca.digitalsignage URL from canteen IDs
+ * @param folderId - Ventopay location / folder ID
+ * @param planId - Ventopay Speiseplan ID
  * @returns The formatted URL for the canteen menu
  */
-const getVentopayUrl = (id: number) =>
-    `https://mocca.stw-d.de/mocca.digitalsignage/${id}/Speiseplan${id}/Index.html`;
+const getVentopayUrl = (folderId: number, planId: number) =>
+    `https://mocca.stw-d.de/mocca.digitalsignage/${folderId}/Speiseplan${planId}/Index.html`;
 
 /**
  * Adds a canteen of Studierendenwerk Düsseldorf / HSNR to the map
  * @param key - Unique identifier for Better-Moodle settings
  * @param name - Human-readable display name in the dropdown
- * @param id - Ventopay location ID
+ * @param id - Ventopay location / folder ID
  * @param closingHour - Hour after which the UI defaults to tomorrow's menu
+ * @param planId - Optional Speiseplan ID if it differs from `id`
  * @returns The updated canteens map instance
  */
-const add = (key: string, name = '', id = 0, closingHour = 24) => {
-    const ventopayUrl = getVentopayUrl(id);
+const add = (
+    key: string,
+    name = '',
+    id = 0,
+    closingHour = 24,
+    planId = id // Defaults to `id` if no second ID is passed
+) => {
+    const ventopayUrl = getVentopayUrl(id, planId);
 
     return canteens.set(key, {
         key,
@@ -27,7 +35,7 @@ const add = (key: string, name = '', id = 0, closingHour = 24) => {
         closingHour,
         hasCO2: false, // Stw-d/Ventopay does not provide CO2 scores
         url: { 'de': ventopayUrl, 'en-gb': ventopayUrl },
-        // urlNextWeek is deleted so nly one week is shown
+        // urlNextWeek is deleted so only one week is shown
     });
 };
 
@@ -56,7 +64,7 @@ add(
     14
 );
 add('mensaderendorf', 'Düsseldorf: Mensa Campus Derendorf', 3530, 15);
-add('musikhochschule', 'Düsseldorf: Musikhochschule', 3590, 14);
+add('musikhochschule', 'Düsseldorf: Musikhochschule', 3590, 14, 3660);
 add('kunstakademie', 'Düsseldorf: Mensa Kunstakademie', 3510, 15);
 add('hsnr_kr_sued', 'Krefeld: Mensa Obergath (Süd)', 3540, 15);
 add('hsnr_kr_west', 'Krefeld: Mensa Frankenring (West)', 3550, 15);
