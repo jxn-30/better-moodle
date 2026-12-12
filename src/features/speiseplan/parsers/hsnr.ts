@@ -366,13 +366,13 @@ function getDishesForDay(
                         !text.includes('Nicht')
                     ) {
                         const price = extractPrice(text);
-                        if (price > 0) {
+                        if (price >= 0) {
                             totalStudentPrice += price;
                             hasPrice = true;
                         }
                     } else if (text.includes('Nicht Studierende')) {
                         const price = extractPrice(text);
-                        if (price > 0) {
+                        if (price >= 0) {
                             totalGuestPrice += price;
                             hasPrice = true;
                         }
