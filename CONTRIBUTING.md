@@ -41,8 +41,8 @@ The basic contribution steps are:
 
 1. clone the repository.
 2. run `yarn install` to install all the dependencies.
-    - you need to have the node version specified in the file`.nvmrc` installed and enabled.
-    - you need to have yarn enabled via `corepack enable`.
+    - you need to have [`Node.js`](https://nodejs.org/) (exact version specified in `.nvmrc` file) installed and enabled, see their respective documentation for more information.
+    - you need to have [`yarn`](https://yarnpkg.com) (exact version specified in `packageManager` field in `package.json` file) installed and enabled, see their respective documentation for more information.
 3. develop and test. See sections [Bundling](#bundling) and [Testing](#testing).
 4. run `yarn run lint:fix` and `yarn run prettier:write` to lint and format. See section [Pre-Commit](#pre-commit).
     1. fix any warnings and errors reported by ESLint before pushing your commits
