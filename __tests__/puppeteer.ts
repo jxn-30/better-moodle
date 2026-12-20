@@ -62,7 +62,11 @@ const launchBrowser = async () => {
 
     console.debug('Launched a Browser!');
 
-    tampermonkeyID = await browser.installExtension(tampermonkeyDir);
+    tampermonkeyID = (await browser.installExtension(tampermonkeyDir))?.id;
+
+    if (!tampermonkeyID) {
+        throw new Error('Could not install Tampermonkey into the browser.');
+    }
 
     console.debug(`Installed Tampermenkey (ID: ${tampermonkeyID})`);
 
