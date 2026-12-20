@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.1](https://github.com/jxn-30/better-moodle/compare/2.11.0...2.11.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **hsnr:** update course request link URL ([#1220](https://github.com/jxn-30/better-moodle/issues/1220)) ([70cec2f](https://github.com/jxn-30/better-moodle/commit/70cec2ff5fc4ccd720afa204c0ee82807c20e45e))
+
 ## [2.11.0](https://github.com/jxn-30/better-moodle/compare/2.10.2...2.11.0) (2026-11-21)
 
 
