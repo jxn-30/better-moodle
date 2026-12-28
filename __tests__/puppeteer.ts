@@ -68,7 +68,7 @@ const launchBrowser = async () => {
         throw new Error('Could not install Tampermonkey into the browser.');
     }
 
-    console.debug(`Installed Tampermenkey (ID: ${tampermonkeyID})`);
+    console.debug(`Installed Tampermonkey (ID: ${tampermonkeyID})`);
 
     // if any unwanted page appears, close it
     void browser.on('targetcreated', target => {
@@ -132,7 +132,7 @@ const initBrowser = async () => {
                 .url()
                 .startsWith(`chrome-extension://${tampermonkeyID}/ask.html`)
         )
-        .then(target => target.page());
+        .then(target => target.load());
     await tampermonkeyPage
         .locator('.section input.updateurl_input + input[type="button"]')
         .click();

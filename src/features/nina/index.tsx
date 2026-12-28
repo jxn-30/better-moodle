@@ -523,7 +523,6 @@ document.addEventListener('click', e => {
 
 /**
  * Reloads the alerts modal with the given alerts.
- * @returns void
  */
 const reloadAlertsModal = (): void =>
     alertsModalBody.replaceChildren(
