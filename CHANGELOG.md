@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.2](https://github.com/jxn-30/better-moodle/compare/2.11.1...2.11.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **uzl:** remove zensus fix as not needed anymore ([@jxn-30](https://github.com/jxn-30)) ([0532637](https://github.com/jxn-30/better-moodle/commit/05326377de5e16447cb77088d46ea535ae11bb1e))
+
 ## [2.11.1](https://github.com/jxn-30/better-moodle/compare/2.11.0...2.11.1) (2027-01-02)
 
 
