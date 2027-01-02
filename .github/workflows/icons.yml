@@ -54,10 +54,10 @@ jobs:
                       branch=${branch:="main"}
                       moothel="https://raw.githubusercontent.com/$user/$repo/$branch/img/moothel.png"
 
-                      moothelname="svg/$(basename "$moothel")"
-                      wget "$moothel" -O "$moothelname"
-                      iconname="svg/$(basename "$icon")"
-                      wget "$icon" -O "$iconname"
+                      moothelname=$(basename "$moothel")
+                      wget "$moothel" -O "svg/$moothelname"
+                      iconname=$(basename "$icon")
+                      wget "$icon" -O "svg/$iconname"
 
                       # write svg to a file
                       echo "$config"
